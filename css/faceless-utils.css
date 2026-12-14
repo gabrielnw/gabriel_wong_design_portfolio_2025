@@ -417,3 +417,27 @@
     min-width: 560px;
   }
 }
+
+/* one still per emotion, in the same order as the recipe table */
+.emotions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 8px;
+  margin: var(--s3) 0 var(--s2);
+}
+
+.emotions figure {
+  margin: 0;
+}
+
+.emotions img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.emotions figcaption {
+  margin-top: 6px;
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+}
