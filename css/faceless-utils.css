@@ -241,13 +241,15 @@
 .energy {
   position: relative;
   aspect-ratio: 16 / 10;
+  margin-block: var(--s3); /* room for the energy labels above and below */
   background:
     linear-gradient(var(--rule), var(--rule)) center / 1px 100% no-repeat,
     linear-gradient(var(--rule), var(--rule)) center / 100% 1px no-repeat;
 }
 
-.energy .axis-label.top { right: 50%; top: 0; padding-right: 8px; }
-.energy .axis-label.bottom { right: 50%; bottom: 0; padding-right: 8px; }
+/* energy labels sit just outside the box, clear of the emotion labels */
+.energy .axis-label.top { left: 50%; bottom: 100%; transform: translateX(-50%); padding-bottom: 6px; }
+.energy .axis-label.bottom { left: 50%; top: 100%; transform: translateX(-50%); padding-top: 6px; }
 .energy .axis-label.left { left: 0; top: 50%; padding-top: 6px; }
 .energy .axis-label.right { right: 0; top: 50%; padding-top: 6px; }
 
@@ -275,6 +277,17 @@
 @media (max-width: 672px) {
   .energy {
     aspect-ratio: 1;
+  }
+
+  /* face count: two groups to a row instead of one */
+  .facecount {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: var(--s3) var(--s4);
+  }
+
+  .valley .note {
+    max-width: 10em;
   }
 }
 
