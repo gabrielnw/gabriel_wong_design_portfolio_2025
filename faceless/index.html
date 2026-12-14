@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Faceless · Gabriel Wong</title>
+    <meta name="description" content="A faceless social robot that expresses emotion through moving fins, an inner glow and fur, and a live test showing people can read it without a face." />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#f2f1ed" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/site.css" />
+    <link rel="stylesheet" href="/css/faceless-utils.css" />
+    <script src="/js/faceless.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link ui" href="#main">Skip to content</a>
+    <div class="page">
+      <header class="site-header ui">
+        <a href="/">← Gabriel Wong</a>
+        <span>01</span>
+      </header>
+
+      <main id="main" class="page">
+        <section class="case-head">
+          <h1>Faceless</h1>
+          <div class="abstract">
+            <span class="ui label">Overview</span>
+            <p>
+              A faceless social robot that expresses emotion through moving
+              fins, an inner glow and fur. In a live test, people read its
+              emotional energy without a face, and when movement and light
+              disagreed, movement won 80% to 0%.
+            </p>
+          </div>
+          <dl class="facts">
+            <div><dt class="ui">Year</dt><dd>2026</dd></div>
+            <div><dt class="ui">Role</dt><dd>Designer and researcher</dd></div>
+            <div><dt class="ui">Context</dt><dd>Master's thesis, Visual Information Design</dd></div>
+            <div><dt class="ui">Methods</dt><dd>Dataset analysis, precedent research, 3D design and animation, live audience test</dd></div>
+            <div><dt class="ui">Tools</dt><dd>Blender, Rhino and Grasshopper</dd></div>
+            <div><dt class="ui">Status</dt><dd>Ongoing</dd></div>
+          </dl>
+        </section>
+
+        <figure class="fig wide hero">
+          <img src="/assets/images/faceless/hero.webp" alt="Close-up of the robot's furry orange fins lit by a warm glow from inside its striped body" width="1600" height="1100" />
+          <figcaption><b>1.1</b>Fins, glow and fur: the robot's three channels of expression.</figcaption>
+        </figure>
+
+        <section class="section">
+          <h2 class="ui">Problem</h2>
+          <p>
+            93% of social robots have a face or eyes. I counted 166 social
+            robots in the USC Robot Design Metaphors dataset, grouped by face
+            type: 69 have a physical face, 58 a screen face and 28 eyes only.
+            Just 11 have no face at all.
+          </p>
+          <figure class="fig wide chart" aria-labelledby="face-count-title">
+            <div class="facecount" role="img" aria-label="Of 166 social robots, 69 have a physical face, 58 a screen face, 28 eyes only and 11 no face.">
+              <div>
+                <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <p><b>69</b><span>Physical face</span></p>
+              </div>
+              <div>
+                <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <p><b>58</b><span>Screen face</span></p>
+              </div>
+              <div>
+                <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <p><b>28</b><span>Eyes only</span></p>
+              </div>
+              <div class="none">
+                <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <p><b>11</b><span>No face</span></p>
+              </div>
+            </div>
+            <figcaption id="face-count-title"><b>1.2</b>155 of 166 social robots have a face or eyes. Each dot is one robot in the USC Robot Design Metaphors dataset.</figcaption>
+          </figure>
+          <p>
+            Whatever the body, human, toy or pet, designers still add a face.
+            That habit has costs. Faces promise more understanding than a
+            robot can deliver. Near-human faces risk the uncanny valley
+            (Masahiro Mori, 1970), where small flaws start to feel eerie. And a
+            face narrows what designers imagine a robot can be.
+          </p>
+          <figure class="fig chart">
+            <div class="valley" role="img" aria-label="Mori's uncanny valley: comfort rises with human-likeness, then drops sharply for near-human faces before recovering. This project sits well above the curve at low human-likeness.">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <path class="axis" d="M0,0 L0,100 L100,100" />
+                <path class="curve" d="M0.0,90.0 L0.5,89.7 L1.0,89.5 L1.5,89.2 L2.0,88.9 L2.5,88.6 L3.0,88.3 L3.5,88.1 L4.0,87.8 L4.5,87.5 L5.0,87.2 L5.5,87.0 L6.0,86.7 L6.5,86.4 L7.0,86.2 L7.5,85.9 L8.0,85.6 L8.5,85.3 L9.0,85.0 L9.5,84.8 L10.0,84.5 L10.5,84.2 L11.0,84.0 L11.5,83.7 L12.0,83.4 L12.5,83.1 L13.0,82.8 L13.5,82.6 L14.0,82.3 L14.5,82.0 L15.0,81.8 L15.5,81.5 L16.0,81.2 L16.5,80.9 L17.0,80.7 L17.5,80.4 L18.0,80.1 L18.5,79.8 L19.0,79.5 L19.5,79.3 L20.0,79.0 L20.5,78.7 L21.0,78.5 L21.5,78.2 L22.0,77.9 L22.5,77.6 L23.0,77.3 L23.5,77.1 L24.0,76.8 L24.5,76.5 L25.0,76.2 L25.5,76.0 L26.0,75.7 L26.5,75.4 L27.0,75.2 L27.5,74.9 L28.0,74.6 L28.5,74.3 L29.0,74.0 L29.5,73.8 L30.0,73.5 L30.5,73.2 L31.0,73.0 L31.5,72.7 L32.0,72.4 L32.5,72.1 L33.0,71.8 L33.5,71.6 L34.0,71.3 L34.5,71.0 L35.0,70.8 L35.5,70.5 L36.0,70.2 L36.5,69.9 L37.0,69.7 L37.5,69.4 L38.0,69.1 L38.5,68.8 L39.0,68.5 L39.5,68.3 L40.0,68.0 L40.5,67.7 L41.0,67.5 L41.5,67.2 L42.0,66.9 L42.5,66.6 L43.0,66.3 L43.5,66.1 L44.0,65.8 L44.5,65.5 L45.0,65.2 L45.5,65.0 L46.0,64.7 L46.5,64.4 L47.0,64.2 L47.5,63.9 L48.0,63.6 L48.5,63.3 L49.0,63.0 L49.5,62.8 L50.0,62.5 L50.5,62.2 L51.0,62.0 L51.5,61.7 L52.0,61.4 L52.5,61.1 L53.0,60.8 L53.5,60.6 L54.0,60.3 L54.5,60.0 L55.0,59.8 L55.5,59.5 L56.0,59.2 L56.5,58.9 L57.0,58.7 L57.5,58.4 L58.0,58.1 L58.5,57.8 L59.0,57.6 L59.5,57.3 L60.0,57.0 L60.5,56.7 L61.0,56.5 L61.5,56.2 L62.0,55.9 L62.5,55.6 L63.0,55.4 L63.5,55.1 L64.0,54.8 L64.5,54.5 L65.0,54.3 L65.5,54.0 L66.0,53.7 L66.5,53.4 L67.0,53.2 L67.5,52.9 L68.0,52.6 L68.5,52.3 L69.0,52.1 L69.5,51.8 L70.0,51.5 L70.5,51.2 L71.0,51.0 L71.5,50.7 L72.0,50.4 L72.5,50.2 L73.0,49.9 L73.5,49.7 L74.0,49.5 L74.5,49.3 L75.0,49.2 L75.5,49.1 L76.0,49.2 L76.5,49.3 L77.0,49.7 L77.5,50.3 L78.0,51.1 L78.5,52.3 L79.0,53.9 L79.5,55.9 L80.0,58.3 L80.5,61.2 L81.0,64.6 L81.5,68.3 L82.0,72.3 L82.5,76.5 L83.0,80.6 L83.5,84.6 L84.0,88.1 L84.5,91.0 L85.0,93.2 L85.5,94.5 L86.0,94.7 L86.5,93.9 L87.0,92.1 L87.5,89.4 L88.0,85.9 L88.5,81.8 L89.0,77.3 L89.5,72.6 L90.0,67.9 L90.5,63.3 L91.0,58.7 L91.5,54.4 L92.0,50.3 L92.5,46.5 L93.0,43.0 L93.5,39.8 L94.0,36.7 L94.5,33.8 L95.0,31.0 L95.5,28.3 L96.0,25.6 L96.5,22.8 L97.0,19.9 L97.5,16.9 L98.0,13.9 L98.5,10.6 L99.0,7.3 L99.5,3.7 L100.0,0.0" />
+                <path class="lift" d="M20,79.0 L20,22" />
+              </svg>
+              <span class="pt" style="left:86.0%;top:94.7%"></span>
+              <span class="pt this" style="left:20%;top:22%"></span>
+              <span class="note" style="left:86.0%;top:94.7%" data-side="left">Uncanny valley<small>Realistic faces</small></span>
+              <span class="note this" style="left:20%;top:22%">This project<small>Comfort from movement, light and texture</small></span>
+              <span class="axis-label y">Comfort ↑</span>
+              <span class="axis-label x">Human-likeness →</span>
+            </div>
+            <figcaption><b>1.3</b>Mori's uncanny valley (1970), sketched. Instead of climbing toward a human face, a faceless robot looks for comfort somewhere else.</figcaption>
+          </figure>
+        </section>
+
+        <section class="section">
+          <h2 class="ui">Question</h2>
+          <p>
+            How might robots express emotion and intent through movement,
+            light and texture instead of a face?
+          </p>
+          <p>
+            My bet is that a robot can be comfortable to be around without
+            looking human at all. On Mori's curve, comfort rises with
+            human-likeness; this project looks for a different route to
+            comfort, through cues people already read in animals, objects and
+            nature. I worked in four steps:
+          </p>
+          <ol class="steps">
+            <li><strong>Evidence.</strong> Count how common faces are across robot datasets.</li>
+            <li><strong>Precedents.</strong> Collect examples of expression without a face from art, animation and nature.</li>
+            <li><strong>Design.</strong> Build a faceless robot with three channels of expression.</li>
+            <li><strong>Test.</strong> Ask people what they think the robot is feeling, with no labels.</li>
+          </ol>
+        </section>
+
+        <section class="section">
+          <h2 class="ui">Precedents</h2>
+          <p>
+            People already read emotion without faces. Movement does most of
+            the work, and opening and closing is understood almost everywhere.
+            A robot arm in <em>Can't Help Myself</em> reads as anxious and
+            exhausted from how it moves alone. Studio Drift's
+            <em>Shylight</em> lamps bloom open and fold shut like flowers. The
+            Ohmu in <em>Nausicaä</em> shows its mood through the colour of its
+            eyes, and a sea anemone opens in calm and contracts under threat.
+          </p>
+          <figure class="fig wide">
+            <ul class="precedents">
+              <li>
+                <img src="/assets/images/faceless/precedent-cant-help-myself.webp" alt="An industrial robot arm sweeping a pool of red fluid on a white floor" loading="lazy" width="592" height="740" />
+                <p><b>Can't Help Myself</b><span>Movement</span><small>Sun Yuan &amp; Peng Yu, 2016</small></p>
+              </li>
+              <li>
+                <img src="/assets/images/faceless/precedent-shylight.webp" alt="White fabric lamps blooming open in a stairwell" loading="lazy" width="600" height="750" />
+                <p><b>Shylight</b><span>Movement and light</span><small>Studio Drift, 2014</small></p>
+              </li>
+              <li>
+                <img src="/assets/images/faceless/precedent-ohmu.webp" alt="The Ohmu, a giant creature with rows of glowing red eyes" loading="lazy" width="205" height="256" />
+                <p><b>Ohmu</b><span>Colour</span><small>Nausicaä, Studio Ghibli, 1984</small></p>
+              </li>
+              <li>
+                <img src="/assets/images/faceless/precedent-anemone.webp" alt="A sea anemone with its tentacles open" loading="lazy" width="600" height="750" />
+                <p><b>Sea anemone</b><span>Contraction</span><small>Photo: Nhobgood, CC BY-SA 3.0</small></p>
+              </li>
+            </ul>
+            <figcaption><b>1.4</b>Expression without a face, through movement, light, colour and contraction.</figcaption>
+          </figure>
+        </section>
+
+        <section class="section">
+          <h2 class="ui">The robot</h2>
+          <p>
+            A faceless robot with soft, furry fins that rise and fold, a glow
+            inside its body, and fur that invites touch. Each channel has one
+            job.
+          </p>
+          <figure class="fig clip">
+            <video controls muted loop playsinline preload="none" data-autoplay
+              poster="/assets/images/faceless/emotions-poster.webp" width="720" height="900"
+              aria-label="The robot cycling through its emotions under violet night light">
+              <source src="/assets/images/faceless/emotions.mp4" type="video/mp4" />
+            </video>
+            <figcaption><b>1.5</b>The same robot cycling through joy, sadness, calm, agitation, alertness and curiosity.</figcaption>
+          </figure>
+          <p>
+            <strong>Fins show emotion.</strong> Rows of fins rise, flutter,
+            droop or shudder. The body breathes and shifts with them, so the
+            whole form moves.
+          </p>
+          <div class="pair">
+            <figure class="fig">
+              <img src="/assets/images/faceless/still-joy.webp" alt="The robot with its fins raised, glowing warm" loading="lazy" width="540" height="675" />
+              <figcaption><b>1.6</b>Joy: fins up, warm light.</figcaption>
+            </figure>
+            <figure class="fig">
+              <img src="/assets/images/faceless/still-sad.webp" alt="The robot with its fins drooping, glowing dim" loading="lazy" width="540" height="675" />
+              <figcaption><b>1.7</b>Sad: fins down, dim light.</figcaption>
+            </figure>
+          </div>
+          <p>
+            <strong>Glow signals intensity.</strong> Light from inside the
+            striped body shifts in warmth and brightness, from warm amber to
+            dim blue-grey to flickering red.
+          </p>
+          <p>
+            <strong>Fur invites touch.</strong> A soft surface signals the
+            robot is safe to approach, a cue a camera can't capture.
+          </p>
+          <figure class="fig">
+            <img src="/assets/images/faceless/fins.webp" alt="Rows of furry orange fins on the robot's striped body" loading="lazy" width="720" height="720" />
+            <figcaption><b>1.8</b>Fins and fur on the striped body.</figcaption>
+          </figure>
+          <p>
+            I modelled the robot in Rhino and Grasshopper and animated it in
+            Blender. Each emotion is a parameter set for fin angle, fin rhythm,
+            body movement, light colour and light pulse, so the same robot can
+            express joy, sadness, calm, agitation, alertness and curiosity.
+          </p>
+        </section>
+
+        <section class="section">
+          <h2 class="ui">Live test</h2>
+          <p>
+            During my presentation, 20 classmates watched three robots side by
+            side on a looping video and voted on their phones through a QR
+            code, with votes appearing live on screen. Each robot showed one
+            emotion, unlabelled: A was calm and C agitated, in both movement
+            and light. B sent mixed signals, moving with joy but glowing with
+            sad light. A and C shared nothing with B, so B couldn't be solved
+            by comparison, and nobody was told one robot was mixed.
+          </p>
+          <figure class="fig wide clip">
+            <video controls muted loop playsinline preload="none" data-autoplay
+              poster="/assets/images/faceless/test-clip-poster.webp" width="1248" height="520"
+              aria-label="Three robots side by side: A calm, B moving with joy but glowing sad, C agitated">
+              <source src="/assets/images/faceless/test-clip.mp4" type="video/mp4" />
+            </video>
+            <figcaption><b>1.9</b>The clip the audience voted on: A, B and C from left to right.</figcaption>
+          </figure>
+          <div class="table-wrap">
+            <table class="results">
+              <caption class="ui">Votes out of 20 for each robot</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Answer</th>
+                  <th scope="col">A: calm</th>
+                  <th scope="col">C: agitated</th>
+                  <th scope="col">B: joy movement, sad light</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Calm</th><td class="hit">13</td><td>0</td><td>0</td></tr>
+                <tr><th scope="row">Sad</th><td>4</td><td>0</td><td class="hit">0 <span>its light</span></td></tr>
+                <tr><th scope="row">Curious</th><td>2</td><td>1</td><td>2</td></tr>
+                <tr><th scope="row">Joy</th><td>0</td><td>1</td><td class="hit">16 <span>its movement</span></td></tr>
+                <tr><th scope="row">Alert</th><td>1</td><td>9</td><td>0</td></tr>
+                <tr><th scope="row">Agitated</th><td>0</td><td class="hit">7</td><td>2</td></tr>
+                <tr><th scope="row">Not sure</th><td>0</td><td>2</td><td>0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            <strong>Energy reads reliably.</strong> 65% read A as calm, and
+            most of the rest still chose a low-energy emotion. 80% read C as
+            alert or agitated: the right energy, split between two similar
+            words.
+          </p>
+          <p>
+            <strong>Movement beats light.</strong> For B, 80% chose joy,
+            matching its movement. Nobody chose sad, the emotion its light
+            showed. This supports the design split: fins carry the emotion and
+            the glow adds intensity.
+          </p>
+          <figure class="fig wide chart">
+            <div class="energy" role="img" aria-label="Votes plotted by energy and positivity. A's answers sit low-energy around calm. C's sit high-energy around alert and agitated. B's sit high-energy and positive around joy, matching its movement, not the sadness of its light.">
+              <span class="axis-label top">High energy</span>
+              <span class="axis-label bottom">Low energy</span>
+              <span class="axis-label left">Negative</span>
+              <span class="axis-label right">Positive</span>
+              <span class="emo" style="left:74.2%;top:75.2%">Calm</span>
+              <span class="emo" style="left:23.6%;top:71.0%">Sad</span>
+              <span class="emo" style="left:57.9%;top:40.8%">Curious</span>
+              <span class="emo" style="left:80.8%;top:31.1%">Joy</span>
+              <span class="emo" style="left:58.8%;top:16.4%">Alert</span>
+              <span class="emo" style="left:23.6%;top:18.5%">Agitated</span>
+              <span class="vote a" style="left:71.1%;top:75.2%;--d:24px"></span>
+              <span class="vote a" style="left:20.5%;top:71.0%;--d:17px"></span>
+              <span class="vote a" style="left:54.8%;top:40.8%;--d:14px"></span>
+              <span class="vote a" style="left:55.7%;top:16.4%;--d:12px"></span>
+              <span class="avg a" style="left:61.7%;top:68.0%">A</span>
+              <span class="vote c" style="left:61.0%;top:40.8%;--d:12px"></span>
+              <span class="vote c" style="left:83.9%;top:31.1%;--d:12px"></span>
+              <span class="vote c" style="left:61.9%;top:16.4%;--d:22px"></span>
+              <span class="vote c" style="left:26.7%;top:18.5%;--d:20px"></span>
+              <span class="avg c" style="left:46.3%;top:19.4%">C</span>
+              <span class="vote b" style="left:57.9%;top:43.7%;--d:14px"></span>
+              <span class="vote b" style="left:80.8%;top:34.0%;--d:26px"></span>
+              <span class="vote b" style="left:23.6%;top:21.4%;--d:14px"></span>
+              <span class="avg b" style="left:72.8%;top:30.8%">B</span>
+            </div>
+            <ul class="legend ui" aria-hidden="true">
+              <li><span class="key a"></span>A: calm</li>
+              <li><span class="key c"></span>C: agitated</li>
+              <li><span class="key b"></span>B: joy movement, sad light</li>
+              <li><span class="key ring"></span>Average of each robot's votes</li>
+            </ul>
+            <figcaption><b>1.10</b>Energy reads, even when the word doesn't. Mark size is the number of votes; emotion positions are approximate, after Russell (1980). "Not sure" is left out.</figcaption>
+          </figure>
+          <p>
+            This was a first test: 20 classmates, one projector, side-by-side
+            viewing. B's movement included its whole body bouncing, which
+            strengthened the movement signal, and dim, cool light is the
+            hardest signal to see on a projector.
+          </p>
+        </section>
+
+        <section class="section">
+          <h2 class="ui">What's next</h2>
+          <p>
+            The next phase tests the central claim, that movement carries the
+            emotion and light adds intensity, with a larger and
+            better-controlled study.
+          </p>
+          <ol class="steps">
+            <li><strong>Two targeted refinements.</strong> A distinct movement for alert versus agitated, and a glow strong enough to read clearly on any screen.</li>
+            <li><strong>A full online survey.</strong> 30–50 people outside the class, one robot at a time in random order, including movement-only and light-only versions, attention without eyes, and viewing from behind.</li>
+            <li><strong>Ratings as well as labels.</strong> Sliders for how positive and how energetic each robot feels, to measure energy directly.</li>
+            <li><strong>A physical prototype.</strong> Tested in person, so the fur and touch can be evaluated.</li>
+          </ol>
+        </section>
+
+        <section class="section notes">
+          <h2 class="ui">Method notes</h2>
+          <p>
+            The face count uses the USC Robot Design Metaphors dataset's own
+            feature codes, grouped into four face types. As a cross-check, I
+            coded 300 robots from the ABOT 2.0 database from photos with AI
+            assistance. For the 86 robots in both datasets, the two codings
+            agreed on 95% for face or no face.
+          </p>
+        </section>
+
+        <nav class="next ui" aria-label="More projects">
+          <a href="/">← All work</a>
+          <a href="/macos_timeline/">macOS Timeline →</a>
+        </nav>
+      </main>
+
+      <footer class="site-footer ui">
+        <span>© 2026 Gabriel Wong</span>
+        <a href="mailto:gabrielnwong@gmail.com">gabrielnwong@gmail.com</a>
+      </footer>
+    </div>
+  </body>
+</html>
