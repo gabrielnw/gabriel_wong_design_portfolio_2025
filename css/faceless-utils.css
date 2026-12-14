@@ -1,0 +1,79 @@
+/* Faceless case study: clips, a pair of stills, numbered steps and the vote table */
+
+/* the portrait robot clip stays a sensible height; the wide test clip fills the row */
+.fig.clip video {
+  width: 100%;
+  max-height: 85vh;
+  object-fit: contain;
+  background: #0d0c14; /* the clips' own night backdrop, so letterboxing doesn't show paper */
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s3);
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.4em;
+  display: grid;
+  gap: var(--s1);
+  max-width: 62ch;
+}
+
+.steps li::marker {
+  font: 600 0.875rem var(--sans);
+  color: var(--mark);
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.results {
+  width: 100%;
+  border-collapse: collapse;
+  font: 400 0.9375rem / 1.4 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.results caption {
+  text-align: left;
+  color: var(--ink-soft);
+  padding-bottom: var(--s1);
+}
+
+.results th,
+.results td {
+  padding: 8px 12px 8px 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+.results thead th {
+  font-weight: 500;
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+}
+
+.results tbody th {
+  font-weight: 500;
+}
+
+/* the intended answer for each robot */
+.results .hit {
+  font-weight: 700;
+}
+
+.results .hit span {
+  display: block;
+  font-weight: 400;
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+}
+
+.notes p {
+  color: var(--ink-soft);
+}
