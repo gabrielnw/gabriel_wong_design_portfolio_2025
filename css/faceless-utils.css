@@ -112,6 +112,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
+  justify-content: space-between;
   gap: var(--s3) var(--s4);
   padding: var(--s3) 0;
   border-block: 1px solid var(--rule);
