@@ -77,3 +77,284 @@
 .notes p {
   color: var(--ink-soft);
 }
+
+/* ---------- inline charts ---------- */
+
+.chart {
+  --a: #5b63d3; /* robot A: calm */
+  --b: #1f8576; /* robot B: mixed signals */
+  --c: #c4502a; /* robot C: agitated; also the "no face" accent */
+}
+
+.chart .axis-label {
+  position: absolute;
+  font: 500 var(--step--1) / 1.2 var(--sans);
+  font-stretch: 112%;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+/* face count: one dot per robot, ten to a row */
+.facecount {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--s3) var(--s4);
+  padding: var(--s3) 0;
+  border-block: 1px solid var(--rule);
+}
+
+.facecount .dots {
+  display: grid;
+  grid-template-columns: repeat(10, 9px);
+  gap: 4px;
+}
+
+.facecount i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.facecount > div:nth-child(2) i {
+  background: #55534e;
+}
+
+.facecount > div:nth-child(3) i {
+  background: #9a978f;
+}
+
+.facecount .none i {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px var(--c);
+}
+
+.facecount p {
+  margin-top: var(--s1);
+  display: grid;
+  font: 500 var(--step--1) / 1.3 var(--sans);
+  font-stretch: 112%;
+  color: var(--ink-soft);
+}
+
+.facecount p b {
+  font: 800 var(--step-2) / 1.1 var(--sans);
+  font-stretch: 125%;
+  color: var(--ink);
+}
+
+.facecount .none p b {
+  color: var(--c);
+}
+
+/* uncanny valley: the curve stretches with the box; labels stay at text size */
+.valley {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  margin: var(--s2) 0 var(--s4) var(--s3);
+}
+
+.valley svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.valley path {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.valley .axis {
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+.valley .curve {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.valley .lift {
+  stroke: var(--c);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 4;
+}
+
+.valley .pt {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  margin: -5.5px 0 0 -5.5px;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+.valley .pt.this {
+  background: var(--c);
+  box-shadow: none;
+}
+
+.valley .note {
+  position: absolute;
+  display: grid;
+  width: max-content;
+  max-width: 15em;
+  font: 600 var(--step--1) / 1.3 var(--sans);
+  font-stretch: 112%;
+  transform: translate(12px, -50%);
+}
+
+.valley .note[data-side="left"] {
+  transform: translate(calc(-100% - 14px), -85%);
+  text-align: right;
+}
+
+.valley .note.this {
+  color: var(--c);
+}
+
+.valley .note small {
+  font-weight: 400;
+  color: var(--ink-soft);
+  font-size: inherit;
+}
+
+.valley .axis-label.y {
+  left: 0;
+  top: 0;
+  transform: rotate(-90deg) translate(-100%, -100%);
+  transform-origin: 0 0;
+  padding-bottom: 6px;
+}
+
+.valley .axis-label.x {
+  left: 0;
+  top: calc(100% + 6px);
+}
+
+/* energy map: positivity across, energy up */
+.energy {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background:
+    linear-gradient(var(--rule), var(--rule)) center / 1px 100% no-repeat,
+    linear-gradient(var(--rule), var(--rule)) center / 100% 1px no-repeat;
+}
+
+.energy .axis-label.top { right: 50%; top: 0; padding-right: 8px; }
+.energy .axis-label.bottom { right: 50%; bottom: 0; padding-right: 8px; }
+.energy .axis-label.left { left: 0; top: 50%; padding-top: 6px; }
+.energy .axis-label.right { right: 0; top: 50%; padding-top: 6px; }
+
+.energy .emo {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 22px));
+  font: 600 var(--step--1) / 1 var(--sans);
+  font-stretch: 112%;
+}
+
+.energy .vote,
+.legend .key {
+  position: absolute;
+  width: var(--d);
+  height: var(--d);
+  transform: translate(-50%, -50%);
+  background: var(--k);
+  opacity: 0.85;
+}
+
+.energy .a, .legend .a { --k: var(--a); border-radius: 50%; }
+.energy .b, .legend .b { --k: var(--b); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.energy .c, .legend .c { --k: var(--c); }
+
+@media (max-width: 672px) {
+  .energy {
+    aspect-ratio: 1;
+  }
+}
+
+/* each robot's average vote: a ring with its letter */
+.energy .avg {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 2px var(--k);
+  clip-path: none;
+  opacity: 1;
+  font: 700 0.75rem / 1 var(--sans);
+  color: var(--k);
+}
+
+.legend {
+  list-style: none;
+  margin: var(--s1) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s3);
+  color: var(--ink-soft);
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend .key {
+  position: static;
+  --d: 11px;
+  transform: none;
+  display: inline-block;
+}
+
+.legend .key.ring {
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px var(--ink-soft);
+}
+
+/* precedents: four photos in a row, two on a phone */
+.precedents {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s3) var(--s2);
+}
+
+.precedents img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: var(--panel);
+}
+
+.precedents p {
+  margin-top: var(--s1);
+  display: grid;
+  font: 400 var(--step--1) / 1.35 var(--sans);
+  font-stretch: 112%;
+  color: var(--ink-soft);
+}
+
+.precedents p b {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+@media (max-width: 672px) {
+  .precedents {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
