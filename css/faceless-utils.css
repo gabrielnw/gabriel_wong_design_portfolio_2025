@@ -390,3 +390,15 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* sketches: three small drawings in a row, and a narrow single */
+.trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s3);
+  align-items: end;
+}
+
+.fig.narrow {
+  max-width: 420px;
+}
