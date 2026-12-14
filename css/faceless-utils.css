@@ -80,6 +80,19 @@
 
 /* ---------- inline charts ---------- */
 
+/* charts take their height from a padding spacer, not aspect-ratio: Safari sized the
+   figure's grid track wrongly with aspect-ratio and pushed the chart off a phone screen */
+.fig.chart {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.valley::before,
+.energy::before {
+  content: "";
+  display: block;
+  padding-top: var(--ratio);
+}
+
 .chart {
   --a: #5b63d3; /* robot A: calm */
   --b: #1f8576; /* robot B: mixed signals */
@@ -150,8 +163,9 @@
 
 /* uncanny valley: the curve stretches with the box; labels stay at text size */
 .valley {
+  --ratio: 56.25%; /* 16:9 */
   position: relative;
-  aspect-ratio: 16 / 9;
+  min-width: 0;
   margin: var(--s2) 0 var(--s4) var(--s3);
 }
 
@@ -239,8 +253,9 @@
 
 /* energy map: positivity across, energy up */
 .energy {
+  --ratio: 62.5%; /* 16:10 */
   position: relative;
-  aspect-ratio: 16 / 10;
+  min-width: 0;
   margin-block: var(--s3); /* room for the energy labels above and below */
   background:
     linear-gradient(var(--rule), var(--rule)) center / 1px 100% no-repeat,
@@ -276,7 +291,11 @@
 
 @media (max-width: 672px) {
   .energy {
-    aspect-ratio: 1;
+    --ratio: 100%;
+  }
+
+  .valley {
+    --ratio: 75%; /* a little taller on a phone so the notes have room */
   }
 
   /* face count: two groups to a row instead of one */
