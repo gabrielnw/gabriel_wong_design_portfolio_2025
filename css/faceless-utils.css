@@ -402,3 +402,18 @@
 .fig.narrow {
   max-width: 420px;
 }
+
+/* emotion recipe: wrap text cells, keep the emotion column tight */
+.results.recipe td {
+  font-size: var(--step--1);
+}
+
+.results.recipe tbody th {
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .results.recipe {
+    min-width: 560px;
+  }
+}
