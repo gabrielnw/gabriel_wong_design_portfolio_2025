@@ -21,7 +21,7 @@ Each project lives in its own directory with an `index.html`:
 
 Each project has a short case study at `/<project>/` (overview, facts, question, process, outcome; uses `/css/site.css`) and the full write-up at `/<project>/full/` (site.css + full.css + the project's utils).
 
-- `/faceless/` — Faceless, the master's thesis robot (01); short case study only, styles in `/css/faceless-utils.css`, clip playback in `/js/faceless.js`
+- `/faceless/` — Faceless, the master's thesis robot (01); short case study and `/faceless/full/`, styles in `/css/faceless-utils.css`, clip playback in `/js/faceless.js`
 - `/macos_timeline/` — macOS Timeline (02)
 - `/hapticsense/` — HapticSense (03); `/hapticsense_ui/` holds its UI prototype styles
 - `/the_future_of_data_storage/` — DNA data storage (04)
