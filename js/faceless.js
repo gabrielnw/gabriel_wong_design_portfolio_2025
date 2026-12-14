@@ -26,5 +26,9 @@
     });
     video.addEventListener("play", () => paused.delete(video));
     observer.observe(video);
+    // clips without controls pause and resume on tap
+    if (video.hasAttribute("data-tap")) {
+      video.addEventListener("click", () => (video.paused ? video.play() : video.pause()));
+    }
   });
 })();

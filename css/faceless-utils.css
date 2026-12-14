@@ -431,8 +431,11 @@
   margin: 0;
 }
 
-.emotions img {
+.emotions img,
+.emotions video {
   display: block;
+  aspect-ratio: 5 / 4;
+  background: #0c0b10;
   width: 100%;
   height: auto;
 }
@@ -441,4 +444,8 @@
   margin-top: 6px;
   font-size: var(--step--1);
   color: var(--ink-soft);
+}
+
+.emotions video[data-tap] {
+  cursor: pointer;
 }
